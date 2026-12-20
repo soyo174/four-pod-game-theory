@@ -1,0 +1,77 @@
+mode,units,unit_count,base_us,limit_ms,max_ns_per_unit_with_2ms_fixed,target_gap_or_loss,notes
+all_directions,verified_rounds,70,2000,50,685714.2857142857,0.1,d=4 rho=1
+all_directions,verified_rounds,278,2000,50,172661.87050359714,0.05,d=4 rho=1
+all_directions,verified_rounds,6932,2000,50,6924.4085401038665,0.01,d=4 rho=1
+all_directions,verified_rounds,693148,2000,50,69.24928009602567,0.001,d=4 rho=1
+all_directions,verified_rounds,250,2000,50,192000,0.1,d=148 rho=1
+all_directions,verified_rounds,1000,2000,50,48000,0.05,d=148 rho=1
+all_directions,verified_rounds,24987,2000,50,1920.9989194381078,0.01,d=148 rho=1
+all_directions,verified_rounds,2498607,2000,50,19.210704204382683,0.001,d=148 rho=1
+all_directions,verified_rounds,36980,2000,50,1297.9989183342348,0.1,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,147918,2000,50,324.5041171459863,0.05,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,3697938,2000,50,12.980206807144954,0.01,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,369793709,2000,50,0.12980210001355108,0.001,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,691,2000,50,69464.5441389291,0.1,d=1000000 rho=1
+all_directions,verified_rounds,2764,2000,50,17366.136034732273,0.05,d=1000000 rho=1
+all_directions,verified_rounds,69078,2000,50,694.8666724572223,0.01,d=1000000 rho=1
+all_directions,verified_rounds,6907756,2000,50,6.94871098515929,0.001,d=1000000 rho=1
+all_directions,verified_rounds,69078,2000,50,694.8666724572223,0.1,d=1000000 rho=0.01
+all_directions,verified_rounds,276311,2000,50,173.71729681409715,0.05,d=1000000 rho=0.01
+all_directions,verified_rounds,6907756,2000,50,6.94871098515929,0.01,d=1000000 rho=0.01
+all_directions,verified_rounds,690775528,2000,50,0.06948711709428132,0.001,d=1000000 rho=0.01
+all_directions,verified_rounds,934,2000,50,51391.86295503212,0.1,d=128305679 rho=1
+all_directions,verified_rounds,3734,2000,50,12854.847348687734,0.05,d=128305679 rho=1
+all_directions,verified_rounds,93350,2000,50,514.1938939475094,0.01,d=128305679 rho=1
+all_directions,verified_rounds,9334964,2000,50,5.141958769203609,0.001,d=128305679 rho=1
+flag_only,current_and_extra_queries,7,2000,50,6857142.857142857,0.0006858710562414266,relative_extra_only
+flag_only,current_and_extra_queries,13,2000,50,3692307.6923076925,9.408382115794604e-7,relative_extra_only
+flag_only,current_and_extra_queries,19,2000,50,2526315.789473684,1.2905873958565985e-9,relative_extra_only
+flag_only,current_and_extra_queries,25,2000,50,1920000,1.7703530807360749e-12,relative_extra_only
+flag_only,current_and_extra_queries,31,2000,50,1548387.0967741935,2.4284678748094307e-15,relative_extra_only
+interval_already_grouped,scans,5,2000,50,9600000,0.0078125,prepared_interval_records
+interval_already_grouped,scans,8,2000,50,6000000,0.0009765625,prepared_interval_records
+interval_already_grouped,scans,12,2000,50,4000000,0.00006103515625,prepared_interval_records
+interval_already_grouped,scans,18,2000,50,2666666.6666666665,9.5367431640625e-7,prepared_interval_records
+interval_already_grouped,scans,28,2000,50,1714285.7142857143,9.313225746154785e-10,prepared_interval_records
+read_whole_distribution,scalar_reads,147,2000,50,326530.612244898,0,all_masses_exact
+read_whole_distribution,scalar_reads,2097151,2000,50,22.888194507691626,0,all_masses_exact
+read_whole_distribution,scalar_reads,5158026,2000,50,9.30588562368627,0,all_masses_exact
+read_whole_distribution,scalar_reads,128305678,2000,50,0.37410659253910805,0,all_masses_exact
+all_directions,verified_rounds,70,2000,800,11400000,0.1,d=4 rho=1
+all_directions,verified_rounds,278,2000,800,2870503.5971223023,0.05,d=4 rho=1
+all_directions,verified_rounds,6932,2000,800,115118.29197922678,0.01,d=4 rho=1
+all_directions,verified_rounds,693148,2000,800,1151.2692815964267,0.001,d=4 rho=1
+all_directions,verified_rounds,250,2000,800,3192000,0.1,d=148 rho=1
+all_directions,verified_rounds,1000,2000,800,798000,0.05,d=148 rho=1
+all_directions,verified_rounds,24987,2000,800,31936.607035658544,0.01,d=148 rho=1
+all_directions,verified_rounds,2498607,2000,800,319.3779573978621,0.001,d=148 rho=1
+all_directions,verified_rounds,36980,2000,800,21579.23201730665,0.1,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,147918,2000,800,5394.880947552022,0.05,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,3697938,2000,800,215.7959381687849,0.01,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,369793709,2000,800,2.1579599127252864,0.001,d=148 rho=0.006756756756756757
+all_directions,verified_rounds,691,2000,800,1154848.046309696,0.1,d=1000000 rho=1
+all_directions,verified_rounds,2764,2000,800,288712.011577424,0.05,d=1000000 rho=1
+all_directions,verified_rounds,69078,2000,800,11552.15842960132,0.01,d=1000000 rho=1
+all_directions,verified_rounds,6907756,2000,800,115.52232012827321,0.001,d=1000000 rho=1
+all_directions,verified_rounds,69078,2000,800,11552.15842960132,0.1,d=1000000 rho=0.01
+all_directions,verified_rounds,276311,2000,800,2888.050059534365,0.05,d=1000000 rho=0.01
+all_directions,verified_rounds,6907756,2000,800,115.52232012827321,0.01,d=1000000 rho=0.01
+all_directions,verified_rounds,690775528,2000,800,1.1552233216924268,0.001,d=1000000 rho=0.01
+all_directions,verified_rounds,934,2000,800,854389.721627409,0.1,d=128305679 rho=1
+all_directions,verified_rounds,3734,2000,800,213711.83717193358,0.05,d=128305679 rho=1
+all_directions,verified_rounds,93350,2000,800,8548.473486877343,0.01,d=128305679 rho=1
+all_directions,verified_rounds,9334964,2000,800,85.48506453801001,0.001,d=128305679 rho=1
+flag_only,current_and_extra_queries,7,2000,800,114000000,0.0006858710562414266,relative_extra_only
+flag_only,current_and_extra_queries,13,2000,800,61384615.384615384,9.408382115794604e-7,relative_extra_only
+flag_only,current_and_extra_queries,19,2000,800,42000000,1.2905873958565985e-9,relative_extra_only
+flag_only,current_and_extra_queries,25,2000,800,31920000,1.7703530807360749e-12,relative_extra_only
+flag_only,current_and_extra_queries,31,2000,800,25741935.48387097,2.4284678748094307e-15,relative_extra_only
+interval_already_grouped,scans,5,2000,800,159600000,0.0078125,prepared_interval_records
+interval_already_grouped,scans,8,2000,800,99750000,0.0009765625,prepared_interval_records
+interval_already_grouped,scans,12,2000,800,66500000,0.00006103515625,prepared_interval_records
+interval_already_grouped,scans,18,2000,800,44333333.333333336,9.5367431640625e-7,prepared_interval_records
+interval_already_grouped,scans,28,2000,800,28500000,9.313225746154785e-10,prepared_interval_records
+read_whole_distribution,scalar_reads,147,2000,800,5428571.428571428,0,all_masses_exact
+read_whole_distribution,scalar_reads,2097151,2000,800,380.51623369037327,0,all_masses_exact
+read_whole_distribution,scalar_reads,5158026,2000,800,154.71034849378424,0,all_masses_exact
+read_whole_distribution,scalar_reads,128305678,2000,800,6.2195221009626716,0,all_masses_exact

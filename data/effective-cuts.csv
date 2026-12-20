@@ -1,0 +1,4 @@
+A_den_limit,B_den_limit,n_B_thresholds,omitted_top,below_lowest_A,n_large_gaps,n_gaps_with_multiple_thresholds,largest_multiplicity,n_duplicates,n_effective_cuts,min_scaled_interval_margin
+1000000,1000000,60793763,0,0,14710756,895450,736,1630414,59163349,182609
+1041419,1046800,66615671,0,0,16313822,992379,776,1804303,64811368,182609
+1041419,1036799,65348818,0,0,15655521,954231,760,1735867,63612951,182609
