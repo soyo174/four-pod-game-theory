@@ -22,6 +22,15 @@
 - [末两手的九类概率](research/decision/02-endgame.md)从 40,401 个推力对中推出可先承诺的分组质量，并给出不能随意替换组内动作的反例。
 - [连续多次选路](research/decision/03-course.md)在受限的 500 手赛程中求当前分工概率区间，说明怎样在不列出全部路径时延续混合策略。
 
+## 保留全部可延拓关系，需要传多少信息
+
+[最小计算结构与压缩误差](research/compression/README.md)给出连续、可继续混合的策略摘要在每条树边上的最小维数，并对整棵树检验同一份计划能否守住保底与各项条件胜率。
+
+- [固定全部首推概率](research/compression/05-pairs.md)时，指定第 498 手入口的 40,401 个格恰分为 25 类，十个命中概率足以精确求保底。[减少一个坐标](research/compression/05-threshold.md)至少要允许约 15.86 个百分点的最坏保底差。
+- [双路末手的 200 万条私有记录](research/compression/04-contact.md)在固定均匀旧分布、保底半分时，逐项允许少报 0.001 的条件胜率，最少需要 998 个连续坐标。[先保护额外收益](research/compression/04b-priority.md)会改变可压缩的范围。
+
+[计算树的充要条件](research/compression/03b-computation.md) · [线性规划规模](research/compression/07-factorization.md) · [复核脚本](research/compression/checks/verify_all.py)
+
 ## 核心问题
 
 我们把目标依次分成三步。
