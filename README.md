@@ -14,6 +14,14 @@
 
 [68 页研究报告](research/atg/output/pdf/ATG_multiround_zh.pdf) · [赛程与策略](research/atg/14_walk_zh.md) · [解除约束的检验](research/atg/21_release_zh.md) · [复核程序与证据](research/atg/22_reproduce_zh.md)
 
+## 从博弈规则生成决策程序
+
+**现在可以定下哪些双艇动作，仍有办法守住整场目标？** [合格策略的可延拓集合](research/decision/README.md)把这个问题写成逐手可核对的约束，给出从可行解恢复联合发令的方法。
+
+- [按双方实际信息消去未来](research/decision/01-extension.md)给出一般递推和可直接判胜的物理条件。
+- [末两手的九类概率](research/decision/02-endgame.md)从 40,401 个推力对中推出可先承诺的分组质量，并给出不能随意替换组内动作的反例。
+- [连续多次选路](research/decision/03-course.md)在受限的 500 手赛程中求当前分工概率区间，说明怎样在不列出全部路径时延续混合策略。
+
 ## 核心问题
 
 我们把目标依次分成三步。
