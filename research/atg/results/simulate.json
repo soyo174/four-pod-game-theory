@@ -1,0 +1,32 @@
+{
+  "example": [
+    [
+      "fixed",
+      80964,
+      566145,
+      128981,
+      79524,
+      -1440
+    ],
+    [
+      "free",
+      79137,
+      565588,
+      128981,
+      79524,
+      387
+    ]
+  ],
+  "summary": {
+    "double_shield_loss": 5421,
+    "fixed_cells": 40401,
+    "fixed_min_abs": 96,
+    "free": 112963,
+    "free_cells": 40401,
+    "free_min_abs": 96,
+    "hit": 113310,
+    "negative": 8,
+    "trials_per_test": 16000,
+    "zero": 147
+  }
+}

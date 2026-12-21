@@ -1,0 +1,17 @@
+Research inputs verified on 2026-12-21
+
+OpenAI. Arithmetic tensor geometry. December 11, 2026 release, December 9 title page.
+https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026
+
+paper.pdf  SHA-256
+532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68
+https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+
+build/main.tex  SHA-256
+e2535996d9b9d318fd527f56fff8e0480a20027220c37a196bc02f98a44dee23
+https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex
+
+Four-Pod Game Theory, repository by soyo174
+https://github.com/soyo174/four-pod-game-theory/tree/f646dd69c9932a69af7fcc45cb57bfb6d2a85528
+The complete article and upstream data are referenced by link and commit.
+The certificate, independent reconstruction and extensions are in this directory.

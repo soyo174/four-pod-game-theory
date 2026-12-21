@@ -1,0 +1,291 @@
+{
+  "curve": {
+    "breakpoint": "1/474988976575913690170814163949977600",
+    "equalized_support": "465686866875528599543233960004812800",
+    "min_support": "413313672819026947319615582738841600",
+    "reference": "1/96896976045678027370627124428800",
+    "rho_float": 2.1473656895445275e-36,
+    "rho_max": "1/465686866875528599543233960004812800",
+    "samples": [
+      {
+        "eta": "0",
+        "evidence": null,
+        "p": "2/3",
+        "prob": 0.6666666666666666
+      },
+      {
+        "eta": "1/48060",
+        "evidence": null,
+        "p": "31337/48060",
+        "prob": 0.6520391177694549
+      },
+      {
+        "eta": "1/10000",
+        "evidence": null,
+        "p": "17891/30000",
+        "prob": 0.5963666666666667
+      },
+      {
+        "eta": "1/5000",
+        "evidence": null,
+        "p": "7891/15000",
+        "prob": 0.5260666666666667
+      },
+      {
+        "eta": "1/4902",
+        "evidence": {
+          "guaranteed": {
+            "QQ": 6012,
+            "QS": 5889,
+            "QU": 5268,
+            "SS": 6151,
+            "US": 5130,
+            "UU": 6151
+          },
+          "plans": [
+            {
+              "-1": {
+                "attack": 228,
+                "extra": 593,
+                "needed": 4309
+              },
+              "-2": {
+                "attack": 228,
+                "extra": 593,
+                "needed": 4309
+              },
+              "-3": {
+                "attack": 228,
+                "extra": 593,
+                "needed": 4309
+              },
+              "-4": {
+                "attack": 228,
+                "extra": 593,
+                "needed": 4309
+              },
+              "0": {
+                "attack": 228,
+                "extra": 593,
+                "needed": 4309
+              },
+              "1": {
+                "attack": 228,
+                "extra": 96,
+                "needed": 4806
+              },
+              "2": {
+                "attack": 228,
+                "extra": 96,
+                "needed": 4806
+              },
+              "3": {
+                "attack": 310,
+                "extra": 178,
+                "needed": 4724
+              },
+              "4": {
+                "attack": 310,
+                "extra": 178,
+                "needed": 4724
+              }
+            },
+            {
+              "-1": {
+                "attack": 228,
+                "extra": 1036,
+                "needed": 3866
+              },
+              "-2": {
+                "attack": 228,
+                "extra": 1036,
+                "needed": 3866
+              },
+              "-3": {
+                "attack": 228,
+                "extra": 1036,
+                "needed": 3866
+              },
+              "-4": {
+                "attack": 228,
+                "extra": 1036,
+                "needed": 3866
+              },
+              "0": {
+                "attack": 228,
+                "extra": 1036,
+                "needed": 3866
+              },
+              "1": {
+                "attack": 228,
+                "extra": 537,
+                "needed": 4365
+              },
+              "2": {
+                "attack": 228,
+                "extra": 537,
+                "needed": 4365
+              },
+              "3": {
+                "attack": 457,
+                "extra": 621,
+                "needed": 4281
+              },
+              "4": {
+                "attack": 457,
+                "extra": 621,
+                "needed": 4281
+              }
+            }
+          ]
+        },
+        "p": "45/86",
+        "prob": 0.5232558139534884
+      },
+      {
+        "eta": "1/4850",
+        "evidence": null,
+        "p": "2513/4850",
+        "prob": 0.5181443298969072
+      },
+      {
+        "eta": "1/4806",
+        "evidence": {
+          "guaranteed": {
+            "QQ": 5820,
+            "QS": 5697,
+            "QU": 5076,
+            "SS": 5959,
+            "US": 4938,
+            "UU": 5959
+          },
+          "plans": [
+            {
+              "-1": {
+                "attack": 228,
+                "extra": 497,
+                "needed": 4309
+              },
+              "-2": {
+                "attack": 228,
+                "extra": 497,
+                "needed": 4309
+              },
+              "-3": {
+                "attack": 228,
+                "extra": 497,
+                "needed": 4309
+              },
+              "-4": {
+                "attack": 228,
+                "extra": 497,
+                "needed": 4309
+              },
+              "0": {
+                "attack": 228,
+                "extra": 497,
+                "needed": 4309
+              },
+              "1": {
+                "attack": 132,
+                "extra": 0,
+                "needed": 4806
+              },
+              "2": {
+                "attack": 132,
+                "extra": 0,
+                "needed": 4806
+              },
+              "3": {
+                "attack": 214,
+                "extra": 82,
+                "needed": 4724
+              },
+              "4": {
+                "attack": 214,
+                "extra": 82,
+                "needed": 4724
+              }
+            },
+            {
+              "-1": {
+                "attack": 228,
+                "extra": 940,
+                "needed": 3866
+              },
+              "-2": {
+                "attack": 228,
+                "extra": 940,
+                "needed": 3866
+              },
+              "-3": {
+                "attack": 228,
+                "extra": 940,
+                "needed": 3866
+              },
+              "-4": {
+                "attack": 228,
+                "extra": 940,
+                "needed": 3866
+              },
+              "0": {
+                "attack": 228,
+                "extra": 940,
+                "needed": 3866
+              },
+              "1": {
+                "attack": 228,
+                "extra": 441,
+                "needed": 4365
+              },
+              "2": {
+                "attack": 228,
+                "extra": 441,
+                "needed": 4365
+              },
+              "3": {
+                "attack": 457,
+                "extra": 525,
+                "needed": 4281
+              },
+              "4": {
+                "attack": 457,
+                "extra": 525,
+                "needed": 4281
+              }
+            }
+          ]
+        },
+        "p": "823/1602",
+        "prob": 0.5137328339575531
+      }
+    ],
+    "support_log2": 118.31472041131727
+  },
+  "high": {
+    "attack36_B": 253,
+    "attack4_carry": 46,
+    "high_depth": 12,
+    "quiet14_B": 7,
+    "quiet23_B": 7,
+    "quiet36_B": 25
+  },
+  "low": {
+    "attack_3/5_199": 39,
+    "attack_3/5_199_hit": 21,
+    "attack_351/100_200": 38,
+    "excluded": 3006,
+    "low_depth": 19,
+    "quiet_3/5_199": 1246,
+    "quiet_481/100_200": 2477,
+    "quiet_651/100_200": 783
+  },
+  "near": {
+    "near_right": 30
+  },
+  "shield": true,
+  "short_angles": [
+    161,
+    275
+  ]
+}

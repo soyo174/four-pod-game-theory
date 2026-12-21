@@ -1,0 +1,32 @@
+{
+  "index_challenges": 11,
+  "index_cut_true_headings": [
+    0,
+    0,
+    180,
+    180
+  ],
+  "interval_thresholds": 3,
+  "pairs": {
+    "collision": {
+      "different_frames": [
+        37,
+        38
+      ],
+      "loss_gap": -811,
+      "pair_events": 58,
+      "post_state_identical_from": 39,
+      "win_gap": 36
+    },
+    "early": {
+      "different_frames": [
+        4
+      ],
+      "loss_gap": -811,
+      "pair_events": 4,
+      "post_state_identical_from": 5,
+      "win_gap": 36
+    }
+  },
+  "root_games": 40
+}

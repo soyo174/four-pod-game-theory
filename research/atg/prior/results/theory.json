@@ -1,0 +1,66 @@
+{
+  "interval": {
+    "anchor_partitions": 1022,
+    "empty_promises": 511,
+    "coarsenings": 54,
+    "pure_swaps": 30
+  },
+  "grid": {
+    "supports": 511,
+    "integer_allocations": 48619,
+    "permutations": 6
+  },
+  "three": {
+    "score_checks": 81,
+    "examples": [
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "optimal": "199/200",
+        "one_allocation_200": [
+          1,
+          0,
+          99
+        ]
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "optimal": "51/100",
+        "one_allocation_200": [
+          96,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "mixed": {
+    "histories": 140,
+    "payoff_entries": 2803080,
+    "residual_mismatches": 0
+  },
+  "additional": {
+    "unbounded_completion_cases": 33,
+    "type_blocks": 402,
+    "couplings": 19274
+  },
+  "probes": {
+    "binary_completions": 16,
+    "deterministic_models": 83546,
+    "exact_models": 2,
+    "quantitative_trials": 1280
+  },
+  "schedule": {
+    "test_descriptors": 381,
+    "cancellation_cases": 2288,
+    "unique_best_rows": 77,
+    "fraction_at_one_percent": "2768929/2771908"
+  }
+}

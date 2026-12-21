@@ -1,0 +1,64 @@
+{
+  "signs": {
+    "rows": 20938,
+    "unique": 10561,
+    "smallest_certified_clearance": "23068017536373245695179e-42"
+  },
+  "extremes": {
+    "distance_from_top_1e12": {
+      "max_A": 0.3587044337299326,
+      "sentinel": 0.9924211914301503,
+      "final_P_witness": 5.8912949231462415
+    },
+    "first_A_above_low_1e12": 0.48217869315844014
+  },
+  "witness": {
+    "bit_count": 128424319,
+    "axis0_P": 64811368,
+    "axis1_P": 63612951,
+    "segments": 490,
+    "longest_run_reported": 1705,
+    "sha256": "69e3bd42a0d779cd72e172c00dfc694b22a0186f447313b7e4810393694d9b9b"
+  },
+  "sampled_interior_pairs": 138,
+  "integer_scan": [
+    "axis 0, P raw 66615671, cuts 64811368, multiple 992379, max 776, Q used 63612951",
+    "axis 1, P raw 65348818, cuts 63612951, multiple 954231, max 760, Q used 64811368",
+    "A 640675970, Q considered 381479375, exact sign lookups 3064",
+    "Interior 128424319, endpoints 2, total 128424321"
+  ],
+  "regeneration": "identical",
+  "original": {
+    "trajectory": {
+      "turns": 499,
+      "precontact_min_squared": 844705,
+      "end_clocks": [
+        12,
+        6
+      ],
+      "gates_A": [
+        5,
+        72,
+        167,
+        239,
+        317,
+        409
+      ],
+      "gates_B": [
+        29,
+        79,
+        161,
+        245,
+        324,
+        403
+      ]
+    },
+    "commands": {
+      "bitmap_count": 2099014,
+      "command_pairs": 1024,
+      "axis_comparisons": 2097152
+    },
+    "axis-events": 839,
+    "matching-replay": 490
+  }
+}

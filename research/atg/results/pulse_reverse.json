@@ -1,0 +1,23 @@
+{
+  "all": [
+    457,
+    456
+  ],
+  "counts": {
+    "high_blocked": 6,
+    "high_can_carry": 13,
+    "high_other": 4,
+    "low_blocked": 12,
+    "low_boxes": 1953,
+    "low_shield": 1,
+    "low_states": 198,
+    "max_depth": 17,
+    "not_threat": 5,
+    "threat_boxes": 1,
+    "threat_excluded": 2
+  },
+  "good": [
+    42,
+    41
+  ]
+}

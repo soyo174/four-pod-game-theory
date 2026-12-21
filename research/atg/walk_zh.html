@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四艇在 36 次选路中的保底变化</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--bg:#eef3f2;--ink:#112e37;--muted:#526a70;--line:#d1dfdd;--sea:#00695e;--soft:#e2f3ed;--clay:#a5441d;--warm:#fff0e3;--blank:#f0f4f3;--hi:#2549b0}
+@media(prefers-color-scheme:dark){:root{--paper:#142623;--bg:#0f1d1c;--ink:#e1eeec;--muted:#abc5be;--line:#354d48;--sea:#6fdfc2;--soft:#153f37;--clay:#ffb58b;--warm:#442f21;--blank:#213531;--hi:#adc2ff}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:970px;margin:26px auto;padding:36px clamp(14px,4.3vw,56px);background:var(--paper)}
+header{margin-bottom:22px}.kicker,.small,small{font-size:.88rem;color:var(--muted)}.kicker{color:var(--sea);font-weight:640;letter-spacing:.06em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.52rem,3.7vw,2.3rem);margin:10px 0;line-height:1.3;letter-spacing:-.035em}
+h2{font-size:1.3rem;margin-bottom:8px}h3{font-size:1.04rem;font-weight:660;margin:12px 0 6px}
+button,select,input{font:inherit;accent-color:var(--sea)}button,select{cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--sea);color:var(--sea)}
+button[aria-pressed="true"]{background:var(--soft);color:var(--sea);border-color:var(--sea);font-weight:640}
+button:disabled{color:var(--muted);cursor:default;background:var(--blank);border-color:var(--line)}
+section+section{border-top:1px solid var(--line);padding-top:26px;margin-top:30px}
+.line{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.metrics{padding:16px 20px 18px;background:var(--soft);margin:20px 0 15px;display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:8px 22px;border-left:4px solid var(--sea)}
+.big{color:var(--sea);font-weight:650;font-size:clamp(1.7rem,4vw,2.26rem);line-height:1.4}.pct{display:block;font-size:.9rem;color:var(--sea)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.controls label{display:flex;gap:8px;align-items:center}select{flex:1;min-width:0;max-width:190px}
+input[type="range"]{width:100%;margin:0;display:block;min-height:39px}
+.ruler{display:grid;grid-template-columns:1.7em repeat(9,minmax(0,1fr));gap:4px;text-align:center;align-items:center;margin:9px 0 14px}
+.ruler span{background:var(--blank);color:var(--muted);line-height:2.2em;min-height:2.2em;border-radius:4px}
+.ruler .a{background:var(--soft);color:var(--sea);font-weight:700}.ruler .b{color:var(--clay);background:var(--warm);font-weight:700}
+.ruler .aa{color:var(--sea)}.ruler .bb{color:var(--clay)}
+.outcomes{display:grid;grid-template-columns:5.1em repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;text-align:center;margin:12px 0}
+.outcomes>div{align-self:center;font-size:.92em}
+.outcomes button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.52;padding:10px;min-height:72px}
+.outcomes button strong{font-size:1.28em;color:var(--sea);font-weight:620}
+.outcomes small{font-size:.78rem} .subhead{font-size:.95rem;color:var(--muted);margin:4px 0 10px}.highlight{color:var(--sea);font-weight:620}
+.history{display:flex;gap:8px;flex-wrap:wrap}.history button{font-size:.9rem}
+#chart{width:100%;display:block;margin-top:10px}.rule{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#note{color:var(--muted);margin-top:6px}.status{min-height:28px}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:24px;color:var(--muted);font-size:.87em}a{color:var(--sea)}
+@media(max-width:610px){body{font-size:15px}main{margin:0 auto;padding:18px 14px}.controls label{flex-direction:column;align-items:stretch;gap:4px}.controls select{max-width:100%;font-size:16px}.metrics{grid-template-columns:1fr;gap:10px;padding:12px 14px}.outcomes{grid-template-columns:4.5em 1fr 1fr;gap:5px}.outcomes button{font-size:.95em;padding:6px 3px}.ruler{gap:2px}.ruler span{font-size:.92rem}.big{font-size:1.75rem}.rule button{padding:5px 9px}.metrics .pct{display:inline-block;margin-left:8px}}
+</style>
+</head>
+<body><main id="walk">
+<header><div class="kicker">四艇博弈研究　/　多回合篇</div>
+<h1>选路怎样改变整场保底</h1>
+<p>同一场 500 手比赛，两队各有 36 次同时选路的机会。选定本次双方的移动，查看余下赛程在最优应对下的得分。</p></header>
+<section aria-label="逐次选路">
+<div class="line"><div class="rule" role="group" aria-label="A 的第 498 手推力规则"><button id="pair" aria-pressed="true">限定 6 与 200</button><button id="open" aria-pressed="false">允许任意推力</button></div>
+<div class="history"><button id="root">回到发车</button><button id="eight">临界 8 次</button><button id="back">上一步</button></div></div>
+<div class="metrics" aria-live="polite"><div><small>A 的整局剩余保底</small><div><span class="big" id="val"></span><span class="pct" id="percent"></span></div></div><p id="strategy"></p></div>
+<div class="line"><label for="n">剩余选路　<b class="highlight" id="round"></b></label><span id="turn" class="small"></span></div>
+<input type="range" id="n" min="0" max="36" step="1" value="36">
+<div class="controls"><label for="i">A0 横偏移<select id="i"></select></label><label for="j">B0 横偏移<select id="j"></select></label></div>
+<h3>最后一次选路后，各队 0 号艇可到达的位置</h3>
+<div class="ruler" id="ruler" aria-hidden="true"></div>
+<p class="small" id="reach"></p>
+<div id="chooser"><h3 id="stepTitle">这一次两队各动哪一艇</h3>
+<p class="subhead">每格给出这一对同时决定之后 A 的保底。选择一个格子会走到下一次选路。</p><div class="outcomes" id="matrix"></div></div>
+<p class="small" id="detail"></p>
+</section>
+<section id="cover">
+<h2>如果还要求惩罚每一种错误</h2>
+<p>以下始终从受限赛程的发车处计算。A 保住 511/512，同时要给每条真正的首次偏离留出至少一定的到达质量。</p>
+<div class="metrics"><div><small>最差条件严格胜率</small><div class="big" id="pwin" aria-live="polite"></div></div><p id="cond"></p></div>
+<div class="line"><label for="ratio">最低覆盖占最大可行值的比例　<b class="highlight" id="rlabel"></b></label><span class="small" id="floor"></span></div>
+<input type="range" id="ratio" min="1" max="10000" step="1" value="10000">
+<svg id="chart" role="img" aria-label="最大化最低覆盖时，最差条件胜率从接近三分之二下降到约百分之五十一点三七。"></svg>
+<p class="small">左端空心点表示覆盖趋于零的极限。横轴是反事实到达质量的相对下限。若只保护到第 498 手，最差条件胜率可以达到 2/3。把最后一手也纳入后，约在 98.04% 处改变斜率。</p>
+</section>
+<footer>状态按两队总位移仍相同的分支计算。手号从 0 起算，直接选偏移可查看局部理论状态，发车起点固定为两艇偏移 0。图中没有模拟全程自由的在线比赛。<br>
+<a href="ATG_multiround_zh.html#part14">选路证明</a>　·　<a href="ATG_multiround_zh.html#part18">覆盖曲线</a>　·　<a href="ATG_multiround_zh.html#part21">放开检验</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const schedule=[[41,4],[84,8],[178,8],[250,8],[329,8]].flatMap(([s,n])=>Array.from({length:n},(_,k)=>s+7*k));
+const extent=(n,i)=>[Math.max(0,i-Math.ceil(n/2)),Math.min(8,i+Math.floor(n/2))];
+const includes=(a,b)=>a[0]>=b[0]&&a[1]<=b[1];
+const offset=a=>[4-a[1],4-a[0]];
+const moves=(n,i)=>[i+(n%2?-1:1),i].map(k=>k>=0&&k<9+(n-1)%2?k:null);
+const signed=k=>k>0?'+'+k:''+k;
+const bounds=a=>offset(a).map(signed).join(' 至 ');
+function solve(n,i,j){
+ const a=extent(n,i),b=extent(n,j),w=a[1]-a[0],meet=includes(a,b),den=2**(1+w);
+ const value=meet?1-1/den:1, label=meet?(den-1)+'/'+den:'1';
+ if(!n)return {value,label,a,b,act:meet?'分工各半':'占先的一侧推 6'};
+ let act;
+ if(!meet)act='保留端点';
+ else if(w===n)act='各半';
+ else act='保留区间';
+ let path=null;
+ if(act!=='各半'){
+ const aa=moves(n,i),bb=moves(n,j);
+ path=[aa.find(k=>k!==null&&(meet?includes(a,extent(n-1,k)):!includes(extent(n-1,k),b))),
+ meet?bb.find(k=>k!==null&&includes(a,extent(n-1,k))):bb.find(k=>k!==null)];
+ }
+ return {value,label,a,b,act,path};
+}
+let n=36,i=4,j=4,free=false,historyStack=[];
+function jump(m,a,b){n=m;i=a;j=b;historyStack=[];render()}
+function showChoices(id,v){
+ let q=el(id);q.replaceChildren();
+ for(let k=8+n%2;k>=0;k--)q.add(new Option(signed(4-k),k,false,k===v));
+}
+function render(){
+ el('pair').setAttribute('aria-pressed',String(!free));el('open').setAttribute('aria-pressed',String(free));
+ let s=solve(n,i,j),a=offset(s.a),b=offset(s.b);
+ el('back').disabled=!historyStack.length;
+ el('n').value=n;el('round').textContent=n+' 次';
+ el('turn').textContent=n?'下一次在手号 '+schedule[36-n]+'，向'+(n%2?'右':'左')+'移动':'进入第 498 手';
+ showChoices('i',i);showChoices('j',j);
+ el('val').textContent=free?'1':s.label;
+ el('percent').textContent=(100*(free?1:s.value)).toFixed(4).replace(/\.?0+$/,'')+'%';
+ let txt;
+ if(free)txt='两艘 A 艇可在第 498 手向右各推 30，末手向内各推 200。这里所有合法前段都能接上必胜方案。';
+ else if(!n)txt=i===j?'两队偏移完全一致。A 等概率决定哪艇推 6，B 等概率猜，两队各保半分。':'A'+(i<j?'0':'1')+' 在本侧领先，给它推 6，另一艇推 200。先向右，最后向内分别推 199 与 200，可严格胜。';
+ else if(s.act==='各半')txt='两队的可达区间完全重合，宽度等于剩余次数。双方这一次都要各半选择。只要选路错开，A 就能守住胜局。';
+ else {
+ let [u,v]=s.path;
+ txt=s.act==='保留端点'?'B 无法覆盖 A 的一端。A 这次移动 A'+(u===i?1:0)+'，可以保留 B 追不到的位置。':'A 可移动 A'+(u===i?1:0)+' 保留全部可达位置。B 可移动 B'+(v===j?1:0)+' 保持覆盖。本次都可用确定选择。';
+ }
+ el('strategy').textContent=txt;
+ let board=el('ruler');board.replaceChildren();
+ for(let [name,z,t] of [['A',a,'a'],['B',b,'b']]){
+ let k=document.createElement('b');k.className=t+t;k.textContent=name;board.append(k);
+ for(let x=-4;x<=4;x++){let v=document.createElement('span');if(x>=z[0]&&x<=z[1]){v.className=t;v.textContent=signed(x)}else v.textContent='·';board.append(v)}
+ }
+ el('reach').textContent='A 覆盖 '+bounds(s.a)+'，B 覆盖 '+bounds(s.b)+'。'+(includes(s.a,s.b)?'B 的范围包含 A 的范围。':'A 有 B 无法到达的端点。');
+ el('chooser').hidden=n===0;
+ let grid=el('matrix');grid.replaceChildren();
+ if(n>0){
+ function cell(label){let d=document.createElement('div');d.textContent=label;grid.append(d)}
+ cell('A ↓　B →');cell('动 B0');cell('动 B1');
+ moves(n,i).forEach((u,r)=>{
+  cell('动 A'+r);
+  moves(n,j).forEach((v,c)=>{
+   let button=document.createElement('button');let legal=u!==null&&v!==null;
+   if(legal){
+    let z=solve(n-1,u,v),label=free?'1':z.label;
+    let head=document.createElement('strong');head.textContent=label;
+    let after=document.createElement('small');after.textContent='偏移 '+signed(4-u)+' / '+signed(4-v);
+    button.append(head,after);button.setAttribute('aria-label','移动 A'+r+' 和 B'+c+'，下一步 A 保底 '+label);
+    button.addEventListener('click',()=>{historyStack.push([n,i,j]);n--;i=u;j=v;render()})
+   }else{button.disabled=true;button.textContent='超出边界'}
+   grid.append(button)
+  })
+ })
+ }
+ el('detail').textContent=n?'这里只列双方各动一艇的组合。B 如果使用允许的额外选择，偏移总和将落后，此后 A 能保证赢。':'此时两队的另一艇偏移分别为 '+signed(i-4)+' 和 '+signed(j-4)+'。';
+}
+el('n').oninput=e=>jump(+e.target.value,Math.min(i,8+(+e.target.value)%2),Math.min(j,8+(+e.target.value)%2));
+el('i').onchange=e=>jump(n,+e.target.value,j);el('j').onchange=e=>jump(n,i,+e.target.value);
+el('back').onclick=()=>{if(historyStack.length){[n,i,j]=historyStack.pop();render()}};
+el('root').onclick=()=>jump(36,4,4);el('eight').onclick=()=>jump(8,4,4);
+el('pair').onclick=()=>{free=false;render()};el('open').onclick=()=>{free=true;render()};
+const front=r=>Math.min(2/3-703*r/4806,1-2337*r/4806);
+function plot(){
+ const r=+el('ratio').value/10000,h=front(r),m=4806/4902;
+ el('rlabel').textContent=(100*r).toFixed(2)+'%';
+ el('pwin').textContent=(100*h).toFixed(4)+'%';
+ el('floor').textContent='ρ ≈ '+(r*2.1473656895445275e-36).toExponential(5);
+ el('cond').textContent=r<m?'此处由三种攻击的平均上界决定。最低覆盖每增加一个百分点，最差条件胜率下降约 0.146 个百分点。':'末段由推 22 的攻击单独决定。此时每增加一个百分点的最低覆盖，相应胜率会下降约 0.486 个百分点。';
+ let box=el('chart'),w=Math.max(260,Math.round(box.getBoundingClientRect().width)),H=w<490?200:232;
+ let X=u=>44+(w-66)*u,Y=v=>8+(H-42)*(.69-v)/.19;
+ box.setAttribute('viewBox','0 0 '+w+' '+H);box.replaceChildren();
+ function s(tag,args,title=''){let a=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(args).forEach(([k,v])=>a.setAttribute(k,v));a.textContent=title;box.append(a);return a}
+ function line(x1,y1,x2,y2,stroke,width=1,dash='none'){s('line',{x1,x2,y1,y2,stroke,'stroke-width':width,'stroke-dasharray':dash})}
+ function label(x,y,t,a='middle',color='var(--muted)'){s('text',{x,y,fill:color,'text-anchor':a,'font-size':12},t)}
+ for(let v of [.50,.55,.60,.65]){line(X(0),Y(v),X(1),Y(v),'var(--line)');label(X(0)-9,Y(v)+4,Math.round(100*v)+'%','end')}
+ for(let u of [0,.25,.50,.75,1])label(X(u),H-10,Math.round(100*u)+'%');
+ line(X(0),Y(2/3),X(1),Y(2/3),'var(--muted)',1,'4,4');label(X(1),Y(2/3)-6,'保护至手号 498','end');
+ line(X(0),Y(2/3),X(m),Y(front(m)),'var(--sea)',3);line(X(m),Y(front(m)),X(1),Y(front(1)),'var(--clay)',3);
+ line(X(r),Y(h),X(r),Y(.5),'var(--muted)',1,'3,3');
+ s('circle',{cx:X(0),cy:Y(2/3),r:4,fill:'var(--paper)',stroke:'var(--sea)','stroke-width':2});
+ s('circle',{cx:X(r),cy:Y(h),r:5,fill:r<m?'var(--sea)':'var(--clay)'});
+}
+el('ratio').oninput=plot;window.addEventListener('resize',plot);render();plot();
+</script>
+</body></html>

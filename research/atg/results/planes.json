@@ -1,0 +1,105 @@
+{
+  "separating_planes": 85,
+  "starts": [
+    {
+      "A_distance_upper": 552,
+      "B_abs_y_lower": 834,
+      "T": 13,
+      "min_slack_milli": 1853,
+      "next_gate": true,
+      "turn": 487,
+      "x": 273,
+      "y": 479
+    },
+    {
+      "A_distance_upper": 880,
+      "B_abs_y_lower": 2784,
+      "T": 12,
+      "min_slack_milli": 204890,
+      "next_gate": false,
+      "turn": 488,
+      "x": 211,
+      "y": 854
+    },
+    {
+      "A_distance_upper": 1304,
+      "B_abs_y_lower": 4456,
+      "T": 11,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 489,
+      "x": 138,
+      "y": 1296
+    },
+    {
+      "A_distance_upper": 1818,
+      "B_abs_y_lower": 5157,
+      "T": 10,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 490,
+      "x": 51,
+      "y": 1817
+    },
+    {
+      "A_distance_upper": 2432,
+      "B_abs_y_lower": 5746,
+      "T": 9,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 491,
+      "x": -52,
+      "y": 2431
+    },
+    {
+      "A_distance_upper": 3159,
+      "B_abs_y_lower": 6203,
+      "T": 8,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 492,
+      "x": -174,
+      "y": 3154
+    },
+    {
+      "A_distance_upper": 4018,
+      "B_abs_y_lower": 6516,
+      "T": 7,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 493,
+      "x": -318,
+      "y": 4005
+    },
+    {
+      "A_distance_upper": 4796,
+      "B_abs_y_lower": 6692,
+      "T": 6,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 494,
+      "x": -488,
+      "y": 4771
+    },
+    {
+      "A_distance_upper": 5481,
+      "B_abs_y_lower": 6758,
+      "T": 5,
+      "min_slack_milli": 243806,
+      "next_gate": false,
+      "turn": 495,
+      "x": -688,
+      "y": 5437
+    },
+    {
+      "A_distance_upper": 5996,
+      "B_abs_y_lower": 6761,
+      "T": 4,
+      "min_slack_milli": 26310,
+      "next_gate": false,
+      "turn": 496,
+      "x": -332,
+      "y": 5986
+    }
+  ]
+}

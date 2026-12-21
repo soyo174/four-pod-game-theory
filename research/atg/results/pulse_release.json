@@ -1,0 +1,86 @@
+{
+  "adverse": {
+    "boxes": 2364,
+    "depth": 12,
+    "states": 344,
+    "tests": 49
+  },
+  "attacks": [
+    20,
+    17,
+    14,
+    10,
+    7,
+    4,
+    0,
+    0,
+    0
+  ],
+  "high_adverse_boxes": 141,
+  "high_boxes": 177,
+  "normal": {
+    "boxes": 2496,
+    "depth": 16,
+    "states": 382,
+    "tests": 58
+  },
+  "public": [
+    {
+      "cases": {
+        "certified": 50,
+        "depth": 13,
+        "excluded": 22
+      },
+      "da": 1,
+      "db": 1,
+      "dv": 1,
+      "dx": 4,
+      "dy": 1,
+      "min_gap": 935,
+      "thrust": 30
+    },
+    {
+      "cases": {
+        "certified": 41,
+        "depth": 9,
+        "excluded": 22
+      },
+      "da": 0,
+      "db": 0,
+      "dv": 0,
+      "dx": 18,
+      "dy": 0,
+      "min_gap": 12368,
+      "thrust": 40
+    },
+    {
+      "cases": {
+        "certified": 74,
+        "depth": 10,
+        "excluded": 59
+      },
+      "da": 0,
+      "db": 30,
+      "dv": 0,
+      "dx": 4,
+      "dy": 0,
+      "min_gap": 698,
+      "thrust": 30
+    },
+    {
+      "cases": {
+        "certified": 26,
+        "depth": 5,
+        "excluded": 18
+      },
+      "da": 0,
+      "db": 0,
+      "dv": 0,
+      "dx": 4,
+      "dy": 0,
+      "min_gap": 17204,
+      "thrust": 30
+    }
+  ],
+  "public_cells": "282429536481"
+}

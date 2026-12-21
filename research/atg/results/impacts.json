@@ -1,0 +1,50 @@
+{
+  "enumeration": {
+    "nonreturnable": 229543,
+    "outgoing_classes": 37425,
+    "overlap": 1784650,
+    "precontact_classes": 43961,
+    "return_subtotals": 7522358,
+    "triples": 8120601,
+    "usable": 1555107
+  },
+  "physical": {
+    "first": "65/257",
+    "last": "319/320",
+    "paired_returns": 2425,
+    "rejected_700": true
+  },
+  "placements": {
+    "anchors": 776,
+    "angular_bridges": 92,
+    "starts": [
+      37,
+      44,
+      51,
+      95,
+      102,
+      109,
+      116,
+      123,
+      130,
+      180,
+      187,
+      194,
+      201,
+      208,
+      215,
+      260,
+      267,
+      274,
+      281,
+      288,
+      295,
+      338,
+      345,
+      352,
+      359,
+      366,
+      373
+    ]
+  }
+}

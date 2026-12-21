@@ -1,0 +1,10 @@
+{
+  "example_gamma": "1/4",
+  "matrices": 729,
+  "max_q": 2,
+  "nonempty_E": 958,
+  "optima_missing_strictness": 349,
+  "pure_columns": 7947,
+  "simultaneous_counterfactual_errors": 232,
+  "trees": 370
+}

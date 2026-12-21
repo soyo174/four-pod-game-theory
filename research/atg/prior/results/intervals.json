@@ -1,0 +1,68 @@
+{
+  "forest": {
+    "subsets": 2196,
+    "random_trials": 400,
+    "weighted_bases": 213,
+    "sharp_denominator_examples": 21
+  },
+  "packets": {
+    "systems": 2047,
+    "allocations": 92463,
+    "example": [
+      [
+        100,
+        23,
+        [
+          12,
+          12,
+          3,
+          8,
+          15
+        ]
+      ],
+      [
+        300,
+        70,
+        [
+          34,
+          36,
+          10,
+          24,
+          46
+        ]
+      ]
+    ]
+  },
+  "exterior": [
+    {
+      "copies": 1,
+      "sectors": 4,
+      "top_rank": 1
+    },
+    {
+      "copies": 2,
+      "sectors": 10,
+      "top_rank": 2
+    },
+    {
+      "copies": 3,
+      "sectors": 20,
+      "top_rank": 3
+    },
+    {
+      "copies": 4,
+      "sectors": 35,
+      "top_rank": 6
+    },
+    {
+      "copies": 5,
+      "sectors": 56,
+      "top_rank": 10
+    },
+    {
+      "copies": 6,
+      "sectors": 84,
+      "top_rank": 20
+    }
+  ]
+}
