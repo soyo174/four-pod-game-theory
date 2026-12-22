@@ -31,6 +31,12 @@
 
 [计算树的充要条件](research/compression/03b-computation.md) · [线性规划规模](research/compression/07-factorization.md) · [复核脚本](research/compression/checks/verify_all.py)
 
+## 从四艇碰撞到批量反制
+
+[单回合决策编译与批量反制](research/compiler/README.md)从部分策略补全出发，推导六对艇的接触关系、四端张量表示费用和给定联合抽签后的全部反制收益。指定构型可精确做到二次计算，一般连撞下的零误差近二次算法仍是开放问题。
+
+[物理与脱困](research/compiler/03-physics.md) · [算术张量几何](research/compiler/05-square.md) · [批量计算](research/compiler/06-batch.md) · [离线合订版](research/compiler/index.html)
+
 ## 核心问题
 
 我们把目标依次分成三步。
