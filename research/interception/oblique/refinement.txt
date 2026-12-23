@@ -1,0 +1,14 @@
+ordinary through 7.11: gap >= 879.58 last B.x <= -1128.37
+acceleration corners 3985 terminal polynomial 349169 -774432 70148
+120 178 True [23, 0, 0]
+120 179 True [32, 8, 4]
+central t,n: 0.624786716172525 0.9939952764015962 0.10942298886118187
+release -1527 -259 -66 -52 then (turn,P,V,D) [(5, -6367, -316, 511), (6, -5856, 437, 1264), (7, -4592, 1077, 1904), (8, -2688, 1621, 2448)]
+delay lower 5.992236016130125
+120 181 True [23, 0, 0]
+121 176 True [0, 0, 0]
+121 177 True [4, 0, 0]
+121 178 True [4, 0, 0]
+confirmed >=6 21 confirmed <6 24
+sharp (True, [46, 49, 104])
+exact central root 0.09461623749266819 delay 5.9993781422545736

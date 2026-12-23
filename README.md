@@ -6,6 +6,8 @@
 
 [从四轮算例读起](docs/18-worked-four-rounds.md) · [数学裁判](docs/02-mathematical-referee.md) · [全场定理](docs/11-finite-round-guarantees.md) · [800 与 50 毫秒](docs/28-time-budgets.md) · [复核与数据](docs/29-verification.md)
 
+[一对一拦截与可保证延误量](research/interception/README.md) · 从首次碰撞几何到整数速度边界，附 45 个斜撞状态的判定与复现程序。
+
 ## 从最后一手到整场四艇博弈
 
 在双路碰撞的指定末手入口，A 最高保底为半分。沿同一轨迹提前一手开始自由决策，A 可以让两艇先向右各推 30，再向内各推 200，保证严格胜。由此可以证明，[这类公开必胜局面可以直接结算](research/atg/04_global_zh.md)，原先在局部必查的反制也可能全部退出整局首次偏离集合。

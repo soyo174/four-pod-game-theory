@@ -1,0 +1,13 @@
+=== RUN   TestInterception
+    intercept_test.go:158: witness/free trajectories 1042 sampled trajectories 200000
+--- PASS: TestInterception (0.37s)
+=== RUN   TestBoost
+    intercept_test.go:226: BOOST controls 2, sampled trajectories 100000
+--- PASS: TestBoost (0.14s)
+goos: windows
+goarch: amd64
+cpu: 12th Gen Intel(R) Core(TM) i5-12400F
+BenchmarkStrip
+BenchmarkStrip-12    	  851168	       541.4 ns/op
+PASS
+ok  	command-line-arguments	1.372s
