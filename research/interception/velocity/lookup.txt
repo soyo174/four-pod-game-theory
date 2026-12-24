@@ -1,0 +1,4 @@
+37 levels rebuilt
+45/45 historical labels matched
+1996 exact mask tests passed
+mask lookup 12.66 ns/query checksum 6909852084691580298

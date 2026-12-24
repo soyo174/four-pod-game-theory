@@ -1,0 +1,47 @@
+=== RUN   TestPlans
+    witness_test.go:150: free solo 1.8571428571428572
+    witness_test.go:134: free slow turn 1 A (7670 4500) v (-170 0) B (6300 4500) v (680 0)
+    witness_test.go:134: free slow turn 2 A (7780 4500) v (578 0) B (6700 4500) v (-144 0)
+    witness_test.go:134: free slow turn 3 A (8358 4500) v (491 0) B (6556 4500) v (-122 0)
+    witness_test.go:134: free slow turn 4 A (8849 4500) v (417 0) B (6434 4500) v (-103 0)
+    witness_test.go:134: free slow turn 5 A (9266 4500) v (354 0) B (6331 4500) v (-87 0)
+    witness_test.go:134: free slow turn 6 A (9620 4500) v (300 0) B (6444 4500) v (96 0)
+    witness_test.go:134: free slow turn 7 A (9920 4500) v (255 0) B (6740 4500) v (251 0)
+    witness_test.go:134: free slow turn 8 A (10175 4500) v (216 0) B (7191 4500) v (383 0)
+    witness_test.go:154: result free slow 1.6705882352941175 100
+    witness_test.go:134: free fast turn 1 A (7670 4500) v (-170 0) B (6500 4500) v (850 0)
+    witness_test.go:134: free fast turn 2 A (7655 4500) v (44 0) B (6005 4500) v (-992 0)
+    witness_test.go:134: free fast turn 3 A (7699 4500) v (37 0) B (5213 4500) v (-673 0)
+    witness_test.go:134: free fast turn 4 A (7736 4500) v (31 0) B (4740 4500) v (-402 0)
+    witness_test.go:134: free fast turn 5 A (7767 4500) v (26 0) B (4538 4500) v (-171 0)
+    witness_test.go:134: free fast turn 6 A (7793 4500) v (22 0) B (4567 4500) v (24 0)
+    witness_test.go:134: free fast turn 7 A (7815 4500) v (18 0) B (4791 4500) v (190 0)
+    witness_test.go:134: free fast turn 8 A (7833 4500) v (15 0) B (5181 4500) v (331 0)
+    witness_test.go:154: result free fast 1.3032786885245902 100
+    witness_test.go:134: free rush turn 1 A (7670 4500) v (-170 0) B (6300 4500) v (680 0)
+    witness_test.go:134: free rush turn 2 A (8173 4500) v (1308 0) B (6893 4500) v (415 0)
+    witness_test.go:134: free rush turn 3 A (9481 4500) v (1111 0) B (7308 4500) v (352 0)
+    witness_test.go:134: free rush turn 4 A (10592 4500) v (944 0) B (7660 4500) v (299 0)
+    witness_test.go:154: result free rush 1.5428571428571427 3.2613636363636362
+    witness_test.go:150: approach solo 3.0952380952380953
+    witness_test.go:134: approach witness turn 1 A (7814 4915) v (-51 -77) B (5358 4500) v (942 0)
+    witness_test.go:134: approach witness turn 2 A (7670 4700) v (-122 -182) B (6300 4500) v (800 0)
+    witness_test.go:134: approach witness turn 3 A (7899 4556) v (687 -68) B (6749 4462) v (-111 -86)
+    witness_test.go:134: approach witness turn 4 A (8586 4488) v (583 -57) B (6638 4376) v (-94 -73)
+    witness_test.go:134: approach witness turn 5 A (9169 4431) v (495 -48) B (6544 4303) v (-79 -62)
+    witness_test.go:134: approach witness turn 6 A (9664 4383) v (420 -40) B (6465 4241) v (-67 -52)
+    witness_test.go:134: approach witness turn 7 A (10084 4343) v (357 -34) B (6593 4236) v (108 -4)
+    witness_test.go:134: approach witness turn 8 A (10441 4309) v (303 -28) B (6897 4274) v (258 32)
+    witness_test.go:134: approach witness turn 9 A (10744 4281) v (257 -23) B (7350 4353) v (384 66)
+    witness_test.go:134: approach witness turn 10 A (11001 4258) v (218 -19) B (7929 4466) v (491 95)
+    witness_test.go:167: result approach 2.623314883565854 9.112637479402027 6.017399384163932
+--- PASS: TestPlans (0.00s)
+=== RUN   TestResponses
+    witness_test.go:194: free sampled 100000 contact range 1.3035647343433014 1.6705882352941175
+    witness_test.go:194: approach sampled 100000 contact range 2.5136419460686144 2.623314883565854
+--- PASS: TestResponses (1.07s)
+=== RUN   TestFamily
+    witness_test.go:213: 36 initial states checked, 18000 extra samples
+--- PASS: TestFamily (0.08s)
+PASS
+ok  	command-line-arguments	1.724s

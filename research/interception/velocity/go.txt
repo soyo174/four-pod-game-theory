@@ -1,0 +1,5 @@
+=== RUN   TestAll
+    verify_test.go:74: All 45 witnesses reproduce the terminal segment, crossing time and contact pattern.
+--- PASS: TestAll (0.00s)
+PASS
+ok  	command-line-arguments	0.921s

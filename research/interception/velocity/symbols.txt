@@ -1,0 +1,4 @@
+degrees in u for fixed enemy velocity: [3, 2, 6]
+degrees in u for fixed enemy velocity: [3, 2, 6]
+degrees in u for fixed enemy velocity: [1, 1, 2]
+angular degrees after clearing denominators: [6, 4, 12]
