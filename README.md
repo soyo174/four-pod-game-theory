@@ -6,7 +6,7 @@
 
 [从四轮算例读起](docs/18-worked-four-rounds.md) · [数学裁判](docs/02-mathematical-referee.md) · [全场定理](docs/11-finite-round-guarantees.md) · [800 与 50 毫秒](docs/28-time-budgets.md) · [复核与数据](docs/29-verification.md)
 
-[一对一拦截与可保证延误量](research/interception/README.md) · [45 个入射速度的延误临界值](research/interception/velocity/README.md) · [从两艇局面反推最早保证拦截时刻、位置和指令](research/interception/reverse/README.md)
+[一对一拦截与可保证延误量](research/interception/README.md) · [45 个入射速度的延误临界值](research/interception/velocity/README.md) · [从两艇局面反推最早保证拦截时刻、位置和指令](research/interception/reverse/README.md) · [PodGraph-v2 与五层无全局四艇博弈架构](research/podgraph_v2/README.md)
 
 ## 从最后一手到整场四艇博弈
 
