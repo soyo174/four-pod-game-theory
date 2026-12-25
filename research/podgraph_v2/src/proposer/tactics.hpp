@@ -4,6 +4,8 @@
 #include "../geometry/certificates.hpp"
 #include "../geometry/intercept.hpp"
 #include "../geometry/solo_reach.hpp"
+#include "continuous_policy.hpp"
+#include "continuous_policy_v3.hpp"
 #include "menu.hpp"
 #include "model.hpp"
 
@@ -14,6 +16,10 @@ struct ProposerConfig {
     bool enableSurvival = true;
     bool enableSoloReach = true;
     double minGuaranteedDelay = 2.0; // inject shield/intercept move if delay lower bound >= threshold
+    const ContinuousPolicyNet *contNet = nullptr;       // optional v1/v2 continuous neural proposer
+    const ContinuousPolicyV3Net *contV3Net = nullptr;   // optional v3 Plan-Conditioned continuous proposer
+    ContinuousPolicyV3State *contV3Mem = nullptr;       // cross-turn commitment state (root own side only)
+    int contMaxCand = 1;
 };
 
 // Build a complete, deduplicated Menu of up to `want` joint commands for `side`.
@@ -24,6 +30,21 @@ inline Menu proposeMenu(const Track &tr, const GameState &g, int side, int want,
     Menu out;
     int ord[4];
     assignRoles(tr, g, side, ord);
+
+    // 0. Optional GPU-RL continuous-control neural proposals (breaks 7x7 discrete macro ceiling!)
+    if (cfg.contV3Net && cfg.contV3Net->loaded && cfg.contMaxCand > 0) {
+        JointMove cJm = cfg.contV3Net->decide(tr, g, side, (side == 0) ? cfg.contV3Mem : nullptr);
+        out.add(cJm, 0.0, kSrcNeural);
+        if (out.n >= want) return out;
+    } else if (cfg.contNet && cfg.contNet->loaded && cfg.contMaxCand > 0) {
+        JointMove cMoves[4];
+        double cFees[4];
+        int nC = cfg.contNet->decideCandidates(tr, g, side, cMoves, cFees, std::min(4, cfg.contMaxCand));
+        for (int i = 0; i < nC; ++i) {
+            out.add(cMoves[i], cFees[i], kSrcNeural);
+            if (out.n >= want) return out;
+        }
+    }
 
     // 1. Optional neural discrete top-K (Track A):
     //    - Prefer dual-branch role-equivariant policy (PodGraph-v2: scores BOTH (2s,2s+1) and (2s+1,2s)

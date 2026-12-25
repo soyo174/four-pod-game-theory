@@ -304,6 +304,32 @@ static void testSolverEndToEnd() {
         std::printf("[PASS] L4 Duel 1-ply fallback: n=%d [lo=%.4f <= hi=%.4f]\n",
                     fc.n, fc.r.lo, fc.r.hi);
     }
+
+    // 3. 2-turn collision-free public-win certificate (positive + enemy-interference rejection)
+    {
+        auto mkP = [](double x, double y, double vx, double vy, double deg, int ncp, int pcp) {
+            Pod p{};
+            p.x = x; p.y = y; p.vx = vx; p.vy = vy;
+            p.angleDeg = deg; p.angleRad = deg * DEG_TO_RAD;
+            p.nextCp = ncp; p.passedCp = pcp;
+            return p;
+        };
+        Context c2;
+        c2.initMatch(1, 2, coords);
+        c2.state.turn = 25;
+        c2.state.pods[0] = mkP(10100, 2200, 350, 0, 0.0, 1, 1); // 1400 from (11500,2200), crosses in 2 turns
+        c2.state.pods[1] = mkP(3500, 4500, 0, 0, 0.0, 0, 0);
+        c2.state.pods[2] = mkP(2000, 8000, 0, 0, 0.0, 0, 0);
+        c2.state.pods[3] = mkP(2000, 7000, 0, 0, 0.0, 0, 0);
+        c2.podInput[0][4] = 0; c2.podInput[1][4] = 0;
+        JointMove jm{};
+        assert(!cleanFinish(c2, jm));        // cannot cross in 1 turn (350+200+600=1150 < 1400)
+        assert(cleanFinish2Turn(c2, jm));    // guaranteed 2-turn collision-free win!
+        // Now move enemy close enough to threaten collision -> must reject!
+        c2.state.pods[2] = mkP(11200, 2400, -200, 0, 180.0, 0, 0);
+        assert(!cleanFinish2Turn(c2, jm));
+        std::printf("[PASS] L2 2-turn public-win certificate: certified clean 2-turn win & rejected threatened line\n");
+    }
 }
 
 int main() {

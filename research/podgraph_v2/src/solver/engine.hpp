@@ -17,7 +17,8 @@ struct SolverConfig {
     double openingMs = 600.0;
     int fixedWork = 0;           // > 0: deterministic iteration cap (ignores wall clock)
     bool useScout = true;        // deep information-set exploration before Growing
-    double scoutFraction = 0.85; // fraction of turn budget spent on Scout
+    double scoutFraction = 0.85; // default fraction of turn budget spent on Scout
+    bool adaptiveBudget = false; // opt-in experimental adaptive handoff (off by default; fixed 0.85 tested stronger)
     int growMaxDepth = 12;       // max refinement depth for Growing (matches bold_dev depth 8-12)
     int growWaves = 28;
     int growBranch = 2;
@@ -195,6 +196,8 @@ struct SolverEngine {
             if (d > 0) {
                 nodeCfg.enableIntercept = false;
                 nodeCfg.enableSurvival = false;
+                nodeCfg.contNet = nullptr;
+                nodeCfg.contV3Net = nullptr;
             }
             auto makeBase = [&](const Public &pub, const GameState &gs, int s, int, int, int dep,
                                 int count) {
@@ -388,10 +391,36 @@ struct SolverEngine {
         int hits = 0;
         bool tuned = false;
         int maxNodes = ctx.state.turn ? 28000 : 60000;
+        double earlyCheckMs = endMs * 0.72;
         for (scoutIterations = 0;
              scoutIterations < maxIters && static_cast<int>(scoutTree.size()) < maxNodes;
              ++scoutIterations) {
-            if (!cfg.fixedWork && !(scoutIterations & 7) && ctx.elapsed() >= endMs) break;
+            if (!cfg.fixedWork && !(scoutIterations & 7)) {
+                double el = ctx.elapsed();
+                if (el >= endMs) break;
+                // Adaptive early handoff to Growing+CFR+ once root top-1 is decisively separated
+                if (cfg.adaptiveBudget && ctx.state.turn && scoutIterations >= 256 &&
+                    el >= earlyCheckMs && !(scoutIterations & 31)) {
+                    seq::Set rh = scoutTree[scoutRoot[0]].h[0];
+                    int totN = 0, b1 = -1, b2 = -1;
+                    for (int i = rh.first; i < rh.first + rh.count; ++i) {
+                        int ni = scoutInfo[0][i].n;
+                        totN += ni;
+                        if (b1 < 0 || ni > scoutInfo[0][b1].n) {
+                            b2 = b1;
+                            b1 = i;
+                        } else if (b2 < 0 || ni > scoutInfo[0][b2].n) {
+                            b2 = i;
+                        }
+                    }
+                    if (totN >= 256 && b1 >= 0 && b2 >= 0 && scoutInfo[0][b2].n >= 4) {
+                        double share1 = static_cast<double>(scoutInfo[0][b1].n) / totN;
+                        double q1 = scoutInfo[0][b1].sum / scoutInfo[0][b1].n;
+                        double q2 = scoutInfo[0][b2].sum / scoutInfo[0][b2].n;
+                        if (share1 >= 0.85 && (q1 - q2) >= 0.08) break;
+                    }
+                }
+            }
             if (cfg.enableTune && !tuned && scoutIterations >= 64 && !(scoutIterations & 15) &&
                 (cfg.fixedWork ? scoutIterations >= std::min(448, cfg.fixedWork / 2)
                                : ctx.elapsed() >= endMs * 0.38)) {
@@ -449,7 +478,9 @@ struct SolverEngine {
         }
         static const TeamCommitment kNoCommit{};
         const TeamCommitment &cm = (d == 0 && s == 0) ? ctx.commitment : kNoCommit;
-        return proposeMenu(ctx.track, p.view(s, g), s, count, solo, &model, cm, cfg.proposer);
+        ProposerConfig nodeCfg = cfg.proposer;
+        if (d > 0) { nodeCfg.contNet = nullptr; nodeCfg.contV3Net = nullptr; }
+        return proposeMenu(ctx.track, p.view(s, g), s, count, solo, &model, cm, nodeCfg);
     }
 
     void linkPoint(int bundleId, const GrowPoint &pt) {
@@ -477,7 +508,9 @@ struct SolverEngine {
             }
             static const TeamCommitment kNoCommit{};
             const TeamCommitment &cm = (dep == 0 && s == 0) ? ctx.commitment : kNoCommit;
-            return proposeMenu(ctx.track, pub.view(s, gs), s, cnt, solo, &model, cm, cfg.proposer);
+            ProposerConfig nodeCfg = cfg.proposer;
+            if (dep > 0) { nodeCfg.contNet = nullptr; nodeCfg.contV3Net = nullptr; }
+            return proposeMenu(ctx.track, pub.view(s, gs), s, cnt, solo, &model, cm, nodeCfg);
         };
         for (int n = history.first; n >= 0; n = points[n].next) {
             GrowPoint current = points[n];
@@ -636,7 +669,7 @@ struct SolverEngine {
         out = {};
         if (cfg.useCleanFinish) {
             JointMove winMove{};
-            if (cleanFinish(ctx, winMove)) {
+            if (cleanFinish(ctx, winMove) || cleanFinish2Turn(ctx, winMove)) {
                 out.usedCleanFinish = true;
                 out.n = 1;
                 out.row[0] = winMove;
@@ -648,7 +681,17 @@ struct SolverEngine {
 
         double budget = ctx.state.turn ? cfg.ordinaryMs : cfg.openingMs;
         if (cfg.useScout) {
-            runScout(ctx, solo, model, cfg, budget * cfg.scoutFraction);
+            double sFrac = cfg.scoutFraction;
+            if (cfg.adaptiveBudget && ctx.state.turn) {
+                bool sharpContact = ctx.state.timeout[0] <= 15 || ctx.state.timeout[1] <= 15;
+                for (int i = 0; i < 2 && !sharpContact; ++i)
+                    for (int j = 2; j < 4; ++j)
+                        if (mayCollideWithinTurn(ctx.state.pods[i], ctx.state.pods[j], 450.0))
+                            sharpContact = true;
+                // Under immediate contact / clock tension, shift ~12% more budget to Growing+CFR+
+                if (sharpContact) sFrac = std::min(sFrac, 0.74);
+            }
+            runScout(ctx, solo, model, cfg, budget * sFrac);
             out.scoutIters = scoutIterations;
         }
 

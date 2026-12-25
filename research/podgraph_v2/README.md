@@ -52,13 +52,59 @@
 | **Fast (64/32/2, 5.56 µs 打包版)** | `0.00774` | `0.6631` | `2.2042` | `54.1%` | `0.4866` | `3-0-5 (37.5%)` *(从提速前 `1-0-7` 提升 3 倍)* | `42.26 / 44.12 ms (0)` |
 | **Std (96/32/2, 7.28 µs AVX2)** | **`0.00726`** | **`0.6619`** | **`2.1834`** | **`55.4%`** | **`0.4800`** | **`3-0-5 (37.5%, 0 故障)`** | `42.14 / 43.49 ms (0)` |
 
-> 阶段性结论与后续边界：上述结果仍属于 **Phase 1（基于对称 V118 自博弈的离线蒸馏与轨迹监督）**，单凭 Phase 1 已在同框架下追近至 `37.5%` 胜率、普通回合 0 超时；后续进一步拉升策略精度（`polCE < 1.70`）并接入 `Scout + Growing + interception` 自博弈与多手分叉回流（Phase 2 RL 闭环）即可突破 V118 老师上限。
+> 阶段性结论与后续边界：上述结果属于 **Phase 1（基于对称 V118 自博弈的离线蒸馏与轨迹监督）**，单凭 Phase 1 已在同框架下追近至 `37.5%` 胜率、普通回合 0 超时。下面给出 Phase 2 分布式树搜索 League RL 与 GPU 融合连续控制 RL 的完整实验记录。
+
+### 3.4 Phase 2：分布式三角色 League 树搜索强化学习
+
+对应源码：`src/tools/league_selfplay.cpp`、`src/train/league_loop.py`、`src/train/distributed_league_colab.py`。
+
+- **三角色防污染联进化架构**：
+  1. **Main (`Std 96/32/2`) 对称自博弈**：同时监督零和价值（`WDL + q_root`）、98 槽分组均衡策略与真实 4–15 手未来轨迹 `Plan_GT`。
+  2. **Exploiter (`Fast 64/32/2`) 对抗猎手**：在提议层开启激进拦截/守门偏置专门寻找 `Main` 盲区；`Main` 应对 `Exploiter` 的对局仅监督策略与未来计划（掩码价值头），防止非对称胜率污染零和价值校准。
+  3. **历史池 + `V118` 陪练 & `Fast` 学生同步蒸馏**：防止剪刀石头布循环遗忘，同时把 League 策略同步压缩到 `<100k` UTF-16 可提交的 `Fast (64/32/2)` 模型。
+- **集群规模与实测结果**（36 线程异构集群 = 3 台 Colab High-RAM VM + 本地 12 线程，3 代共 `3,144` 局完整 `--fixed 192` 均衡自博弈，`1,149,000+` 条 `PV2H` 样本，总消耗 `4.10` CU）：
+  - **同计算预算（`--fixed 192`）**：
+    - `Main Gen 2` vs `V118Backend`（64 局门控 + 120 局陪练合计 184 局）：**`110-0-74 (59.8%, +68 Elo, p < 0.004)`**（相比 Phase-1 的 `50.0%` 显著突破老师上限）。
+    - `Main Gen 2` vs `Main Gen 1`（48 局）：**`26-0-22 (54.2%)`**。
+  - **AVX2 INT8 核对（64 真实局面）**：`valMAE = 0.01114`、`top1Match = 60/64 (93.8%)`、`teamSwapErr = 0.00e+00`、`podSwapErr = 0.00e+00`。
+  - **严格 42ms 本地 Go 裁判（`--jobs 1`，0 超时/故障）**：
+    - `Main Gen 2` vs Phase-1 `Gen 0`（16 局）：**`10-0-6 (62.5%)`**。
+    - `Main Gen 2` vs `V118Backend`（16 局）：`5-0-11 (31.2%)`（相同 42ms 墙钟下因 `Std` 单次推理耗时带来约 `2.6×` 搜索迭代数差距，说明单位时间推理吞吐仍是实盘树搜索核心瓶颈）。
+
+### 3.5 GPU 融合 CUDA 四艇连续控制强化学习（v1 → v2 → v3 消融）
+
+对应源码：`src/rl_gpu/{mpr_env_core.cuh,mpr_env_core_v3.cuh,mpr_cuda_ext.cu,mpr_cuda_ext_v3.cu,train_ppo_gpu.py,train_ppo_v3.py,run_v3_waves.py,test_physics_parity.cpp}`、`src/proposer/continuous_policy{,_v3}.hpp`、`src/app/main_continuous{,_v3}.cpp`。
+
+- **双端位级精确物理引擎**（`mpr_env_core.cuh`, `__host__ __device__`）：经 `test_physics_parity.cpp` 连续 **200 局 / 37,062 回合 / 2,130 次碰撞** 与 `src/core/physics.hpp` 逐回合差分核对：
+  - `maxPosErr = 0.0e+00`、`maxVelErr = 0.0e+00`、`maxAngErr = 5.7e-14`、`teamSwapFeatErr = 0.0e+00`。
+- **单卡 Tesla T4 吞吐**：4,096 并发环境 × 64 步融合 rollout，峰值 **`993k – 1.55M` 完整三圈局/小时**。
+
+| 版本 | 核心结构与训练规模（单卡 Tesla T4） | 离线内部对测 & 关键诊断 | 严格 42ms Go 裁判（纯 0.06ms / 根部混合搜索） |
+|---|---|---|---|
+| **v1** | 连续转向/推力 + 离散模式 PPO，200 轮（`311,095` 局，`993k` 局/h，`0.98` CU） | vs 启发式 `87.1%`；vs BC 锚点 `91.5%` | 纯策略 `0-8`；**根部混合 `6-0-2 (75.0%)` vs `V118`**，`0-8` vs `v69eq` |
+| **v2** | v1 热启 1,000 轮（`1,662,277` 局，`1.55M` 局/h，`2.27` CU）+ 拦截/护航 Exploiter + 纯终局零和退火 | vs 启发式 `92.9%`；**vs v1 `82.1% (+265 Elo)`**；录像法证暴露 **0 盾塌缩**（`0` 次/局 vs `v69eq` `12–30` 次/局） | 纯策略 `0-8`；根部混合 `7-0-9` vs `V118`（v1+v2 合计 `13-11 = 54.2%`），`0-16` vs `v69eq` |
+| **v3** | **精确二次方程危险屏蔽护盾**（`mayCollideWithinTurn`）+ 两阶段显式 **`Plan_A/Plan_B` 4 手预测**（`plan_loss = 0.174`）+ **计划条件连续 Actor** + **跨回合持续承诺 `prevPlan[2][2][12]`**（35% dropout）+ 双角色重盾对抗启发式（`257,940` 参数，4 波 × 150 轮 = 600 轮，`~940k` 局，`1.46M` 局/h，`0.88` CU） | `podSwapErr = 0.00e+00`，`teamSwapErr = 2.98e-08`；vs 双角色重盾启发式 **`90.3% (2881-0-309)`**；Wave 4 vs Wave 3 **`61.8%`**；场均开盾 **`15.8` 次/局**（彻底治愈 0 盾塌缩） | 纯策略 `0-8`（实盘录像 `11–25` 盾/局）；根部混合 `6-0-10` vs `V118`，**`1-0-15` vs `v69eq`（首次对强参考引擎取胜）** |
+
+> 关键发现与后续方向：v3 已经通过危险屏蔽护盾、显式未来计划与跨回合承诺解决了物理级护盾塌缩与角色抖动，并且单卡 T4 即可达到百万局/小时级零漂移训练；当前纯策略实盘的唯一主要上限来自 **BC 冷启动老师仅是手工启发式**。后续将强对局高质量轨迹接入 v3 连续动作 BC 热启，再接 GPU PPO 零和自博弈与 Exploiter 联进化，即可直接把百万局级连续控制探索转化为实盘强力策略。
 
 ## 4. 独立复核命令
 
 ```bash
-# 编译并运行 L1-L4 物理、拦截必撞/延误、9 格整数逆像、特征镜像对称、PodGraph-v2 对称性与求解器对偶证书单测
+# 1. 编译并运行 L1-L4 物理、拦截必撞/延误、9 格整数逆像、特征镜像对称、PodGraph-v2 对称性与求解器对偶证书单测（10/10 PASS）
 g++ -O3 -mavx2 -mfma -mbmi2 -std=gnu++17 -Wall -Wextra -Werror \
     research/podgraph_v2/src/tests/test_suite.cpp -o /tmp/test_suite
 /tmp/test_suite
+
+# 2. 编译并运行 GPU/CPU 双端位级精确物理一致性差分测试（200 局 / 37,062 回合 / 0 漂移）
+g++ -O3 -std=gnu++17 -Wall -Wextra -Werror \
+    research/podgraph_v2/src/rl_gpu/test_physics_parity.cpp -o /tmp/test_physics_parity
+/tmp/test_physics_parity
+
+# 3. 独立编译检查连续控制推理入口（v1 / v3）与多线程 League 自博弈采集器
+g++ -O3 -mavx2 -mfma -std=gnu++17 -Wall -Wextra -Werror \
+    research/podgraph_v2/src/app/main_continuous.cpp -o /tmp/mpr_cont_v1
+g++ -O3 -mavx2 -mfma -std=gnu++17 -Wall -Wextra -Werror \
+    research/podgraph_v2/src/app/main_continuous_v3.cpp -o /tmp/mpr_cont_v3
+g++ -O3 -mavx2 -mfma -std=gnu++17 -pthread -Wall -Wextra -Werror \
+    research/podgraph_v2/src/tools/league_selfplay.cpp -o /tmp/league_selfplay
 ```
