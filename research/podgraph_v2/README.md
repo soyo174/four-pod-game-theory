@@ -2,7 +2,7 @@
 
 本目录记录将本仓库的数学推导（[单回合编译与接触预筛](../compiler/README.md)、[一对一必撞支撑与延误下界](../interception/README.md)、[9 格整数位移逆像](../interception/reverse/README.md)）接入可验证的零全局五层求解架构与计划条件四艇关系网络（**PodGraph-v2**）的完整设计、数学不变式与复核源码。
 
-详细架构与网络规格见 [spec.md](spec.md)。
+详细架构与网络规格见 [spec.md](spec.md)，下一阶段面向全胜 `v69eq` 的 **PodGraph-v4 大容量双速架构小目标报告** 见 [roadmap_v4.md](roadmap_v4.md)。
 
 ## 1. 核心设计目标与数学不变式
 
